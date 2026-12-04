@@ -5106,3 +5106,154 @@ class StockApiMixin:
             unwrap_bare_data=True,
             **params,
         )
+
+    def limit_ladder_daily(
+        self,
+        trade_date: Any | None = None,
+        stock_code: Any | None = None,
+        status: Any | None = None,
+        include_st: Any | None = None,
+        include_new: Any | None = None,
+        sort: Any | None = None,
+        page: int | None = None,
+        page_size: int | None = None,
+        limit: int | None = None,
+        all_pages: bool = False,
+        max_pages: int | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """连板天梯明细.
+
+        Endpoint: ``api/v2/market/data/limit-ladder/daily``.
+        Method: ``GET``.
+        Documented endpoint: ``limit_ladder_daily``.
+
+        Args:
+            trade_date: 交易日期 YYYYMMDD，兼容 ``YYYY-MM-DD``；不得早于 20240102、不得晚于当前日期 (type: string; required: Y).
+            stock_code: 股票代码，六位代码加 ``.SH`` / ``.SZ`` 后缀；可省略后缀 (type: string; required: N).
+            status: 状态筛选：``limit_up``（收盘封板）、``broken``（盘中触板但收盘炸板）、``normal``（未触板）；不传返回三态全量 (type: string; required: N).
+            include_st: 是否包含 ST 股票，默认 ``true``；传 ``false`` 剔除 ``st=true`` 的记录 (type: boolean; required: N).
+            include_new: 是否包含新股，默认 ``true``；传 ``false`` 剔除 ``is_new=true`` 的记录 (type: boolean; required: N).
+            sort: 排序：``boards_desc``（默认，连板数降序）、``seal_amount_desc``（封板金额降序）、``stock_code_asc``（代码升序） (type: string; required: N).
+            page: Page number, starting from 1. If omitted, the server default is used unless ``limit`` or ``all_pages`` is set.
+            page_size: Rows per page. The SDK validates this against the endpoint-specific maximum.
+            limit: Maximum number of rows to return. The SDK may fetch multiple pages to satisfy this limit.
+            all_pages: Fetch and combine pages until the server reports the last page.
+            max_pages: Optional safety cap for ``all_pages``.
+            raw: Return the decoded JSON payload without tabular extraction.
+            fields: Optional field list or comma-separated field string applied after extraction.
+            as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+            **kwargs: Extra request parameters forwarded unchanged. Useful when the service adds parameters before the SDK is regenerated.
+
+        Returns:
+            A pandas ``DataFrame`` by default, Python rows when
+            ``as_dataframe=False``, raw JSON when ``raw=True``, or raw page
+            payloads when multi-page fetching is used with ``raw=True``。仅已
+            发布汇总的交易日可查询；无已发布结果或非交易日返回 404。
+        """
+        request_params = {
+            'trade_date': trade_date,
+            'stock_code': stock_code,
+            'status': status,
+            'include_st': include_st,
+            'include_new': include_new,
+            'sort': sort,
+        }
+        request_params.update(kwargs)
+        return self.get_paginated(
+            ENDPOINTS['limit_ladder_daily'].path,
+            page=page,
+            page_size=page_size,
+            limit=limit,
+            all_pages=all_pages,
+            max_pages=max_pages,
+            max_page_size=ENDPOINTS['limit_ladder_daily'].max_page_size,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            **request_params,
+        )
+
+    def limit_ladder_summary(
+        self,
+        start_date: Any | None = None,
+        end_date: Any | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """连板天梯汇总.
+
+        Endpoint: ``api/v2/market/data/limit-ladder/summary``.
+        Method: ``GET``.
+        Documented endpoint: ``limit_ladder_summary``.
+
+        Args:
+            start_date: 起始交易日期 YYYYMMDD，兼容 ``YYYY-MM-DD``；不得早于 20240102 (type: string; required: Y).
+            end_date: 结束交易日期 YYYYMMDD，兼容 ``YYYY-MM-DD``；不得早于 ``start_date``、不得晚于当前日期 (type: string; required: Y).
+            raw: Return the decoded JSON payload without tabular extraction.
+            fields: Optional field list or comma-separated field string applied after extraction.
+            as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+            **kwargs: Extra request parameters forwarded unchanged. Useful when the service adds parameters before the SDK is regenerated.
+
+        Returns:
+            A pandas ``DataFrame`` by default, Python rows when
+            ``as_dataframe=False``, raw JSON when ``raw=True``。不分页，按
+            交易日升序返回区间内全部已发布汇总；未发布的日期不返回记录。
+        """
+        params = {'start_date': start_date, 'end_date': end_date}
+        params.update(kwargs)
+        return self._call_endpoint(
+            'limit_ladder_summary',
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            **params,
+        )
+
+    def market_sentiment(
+        self,
+        trade_date: Any | None = None,
+        *,
+        raw: bool = False,
+        fields: Sequence[str] | str | None = None,
+        as_dataframe: bool = True,
+        **kwargs: Any,
+    ) -> Any:
+        """市场情绪.
+
+        Endpoint: ``api/v2/market/data/market-sentiment``.
+        Method: ``GET``.
+        Documented endpoint: ``market_sentiment``.
+
+        Args:
+            trade_date: 交易日期 YYYYMMDD，最早 20240102 (type: string; required: Y).
+            raw: Return the decoded JSON payload without tabular extraction.
+            fields: Optional field list or comma-separated field string applied after extraction.
+            as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+            **kwargs: Extra request parameters forwarded unchanged. Useful when the service adds parameters before the SDK is regenerated.
+
+        Returns:
+            默认返回单行 pandas ``DataFrame``；``as_dataframe=False`` 时返回 ``data``
+            对象，``raw=True`` 时返回完整 JSON 信封。非交易日、未来日期、早于
+            20240102 或当日数据尚未生成时，服务端返回 ``200`` 且 ``data`` 为
+            ``None``；此时 SDK 不做解包，``as_dataframe=False`` 返回完整信封
+            （``code`` / ``message`` / ``data``），默认 ``DataFrame`` 含
+            ``code`` / ``message`` / ``data`` 三列。
+        """
+        params = {'trade_date': trade_date}
+        params.update(kwargs)
+        return self.get(
+            ENDPOINTS['market_sentiment'].path,
+            raw=raw,
+            fields=fields,
+            as_dataframe=as_dataframe,
+            unwrap_bare_data=True,
+            **params,
+        )

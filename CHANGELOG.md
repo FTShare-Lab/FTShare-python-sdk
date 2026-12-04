@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - New sector knowledge endpoints: `sector_knowledge_facts` (板块事实检索) and `sector_knowledge_insights` (板块洞察检索) with keyword/expression, category, date, score and sort filters plus pagination; `sector_knowledge_sectors` (板块描述列表) and `sector_knowledge_search_options` (板块知识检索选项) for name and enum discovery.
 - New `futures_dominant_mapping` (期货主力合约映射) endpoint returning each exchange/variety's dominant contract for a trade date, with the `v1`–`v4` rule selection.
+- New limit-up and sentiment endpoints: `limit_ladder_daily` (连板天梯明细), `limit_ladder_summary` (连板天梯汇总) and `market_sentiment` (市场情绪) for daily limit-up tiers, board distribution, promotion/break rates and previous-day limit-up performance.
+- New Hong Kong announcement endpoints: `hk_market_announcements` (港股公告列表) and `hk_periodic_announcements` (港股定期公告列表) with category, date and pagination filters.
+- New parsed research report endpoints: `parsed_stock_reports` / `parsed_industry_reports` list, `_preview` for content preview and `_download` for ZIP packages with `ETag` conditional download.
 
 ### Changed
 - `ashare_news_sentiment_factors` now accepts the documented single-day `date` parameter; `start_date`/`end_date` must be passed together and span no more than 31 days, and omitting all dates queries the current prediction day.

@@ -6,14 +6,14 @@
 
 | 指标 | 数量 |
 |---|---:|
-| SDK 方法总数 | 255 |
+| SDK 方法总数 | 266 |
 
 ## 专题分布
 
 | ftshare-doc 专题 | SDK 方法数 | API mixin 模块 | Endpoint 模块 |
 |---|---:|---|---|
-| 股票数据 | 135 | `ftshare.apis.stock` | `ftshare.endpoints.stock` |
-| 港股数据 | 3 | `ftshare.apis.hk` | `ftshare.endpoints.hk` |
+| 股票数据 | 138 | `ftshare.apis.stock` | `ftshare.endpoints.stock` |
+| 港股数据 | 5 | `ftshare.apis.hk` | `ftshare.endpoints.hk` |
 | 美股数据 | 2 | `ftshare.apis.us` | `ftshare.endpoints.us` |
 | 指数专题 | 16 | `ftshare.apis.index` | `ftshare.endpoints.index` |
 | ETF专题 | 17 | `ftshare.apis.etf` | `ftshare.endpoints.etf` |
@@ -21,7 +21,7 @@
 | 期货数据 | 23 | `ftshare.apis.futures` | `ftshare.endpoints.futures` |
 | 债券专题 | 9 | `ftshare.apis.bond` | `ftshare.endpoints.bond` |
 | 宏观经济 | 23 | `ftshare.apis.economic` | `ftshare.endpoints.economic` |
-| 大模型语料 | 7 | `ftshare.apis.llm_corpus` | `ftshare.endpoints.llm_corpus` |
+| 大模型语料 | 13 | `ftshare.apis.llm_corpus` | `ftshare.endpoints.llm_corpus` |
 | 现货数据 | 2 | `ftshare.apis.spot` | `ftshare.endpoints.spot` |
 | 外汇数据 | 0 | `ftshare.apis.forex` | `ftshare.endpoints.forex` |
 
@@ -74,10 +74,13 @@
 | [`income`](#api-income) | A股利润表 | `GET` | `api/v1/market/data/finance/income` | `stock_code`, `year`, `report_type`, `page`, `page_size` | `A股利润表.md` |
 | [`kline_pattern_annotations`](#api-kline-pattern-annotations) | K线形态标注 | `GET` | `api/v3/market/data/kline-pattern-annotations` | `date`, `trade_code`, `pattern`, `page`, `page_size` | `K线形态标注.md` |
 | [`limit_event_timeline_3s`](#api-limit-event-timeline-3s) | 涨跌停事件时间线 | `GET` | `api/v2/market/data/limit-event-timeline-3s` | `symbol`, `trade_date`, `page`, `page_size` | `涨跌停事件时间线.md` |
+| [`limit_ladder_daily`](#api-limit-ladder-daily) | 连板天梯明细 | `GET` | `api/v2/market/data/limit-ladder/daily` | `trade_date`, `stock_code`, `status`, `include_st`, `include_new`, `sort`, `page`, `page_size` | `连板天梯明细.md` |
+| [`limit_ladder_summary`](#api-limit-ladder-summary) | 连板天梯汇总 | `GET` | `api/v2/market/data/limit-ladder/summary` | `start_date`, `end_date` | `连板天梯汇总.md` |
 | [`limit_list`](#api-limit-list) | 涨跌停池 | `GET` | `api/v1/market/data/limit-list` | `limit_type`, `trade_date` | `涨跌停池.md` |
 | [`limit_up_briefs`](#api-limit-up-briefs) | 涨停简报 | `GET` | `api/v3/market/data/limit-up-reports/briefs` | `date` | `涨停简报.md` |
 | [`limit_up_public_report`](#api-limit-up-public-report) | 涨停对外归因报告 | `GET` | `api/v3/market/data/limit-up-reports/public-report` | `date`, `security_code` | `涨停对外归因报告.md` |
 | [`margin_trading_details`](#api-margin-trading-details) | 融资融券明细 | `GET` | `api/v1/market/data/margin-trading-details` | `date`, `start_date`, `end_date`, `stock`, `page`, `page_size` | `融资融券明细.md` |
+| [`market_sentiment`](#api-market-sentiment) | 市场情绪 | `GET` | `api/v2/market/data/market-sentiment` | `trade_date` | `市场情绪.md` |
 | [`namechange`](#api-namechange) | 股票曾用名 | `GET` | `api/v1/market/data/namechange` | `trade_code`, `start_date`, `end_date` | `股票曾用名.md` |
 | [`news_reaction_snapshot`](#api-news-reaction-snapshot) | 消息量价共振 | `GET` | `api/v3/market/data/news-reaction-snapshot` | `symbol`, `start_date`, `end_date`, `lookback_hours`, `page`, `page_size` | `消息量价共振.md` |
 | [`nth_trade_date`](#api-nth-trade-date) | 第N个交易日 | `GET` | `api/v1/market/data/time/get-nth-trade-date` | `n` | `第N个交易日.md` |
@@ -176,6 +179,8 @@
 | SDK 方法 | 接口名称 | HTTP | Path | 参数 | 来源文档 |
 |---|---|---|---|---|---|
 | [`hk_candlesticks`](#api-hk-candlesticks) | 港股K线 | `GET` | `api/v2/market/data/hk/hk-candlesticks` | `trade_code`, `interval_unit`, `until_date`, `since_date`, `interval_value`, `limit`, `adjust_kind` | `港股K线.md` |
+| [`hk_market_announcements`](#api-hk-market-announcements) | 港股公告列表 | `GET` | `api/v2/market/data/announcements/hk-market-announcements` | `keyword`, `category`, `stock_code`, `start_date`, `end_date`, `page`, `page_size` | `港股公告列表.md` |
+| [`hk_periodic_announcements`](#api-hk-periodic-announcements) | 港股定期公告列表 | `GET` | `api/v2/market/data/announcements/hk-periodic-announcements` | `keyword`, `report_type`, `stock_code`, `start_date`, `end_date`, `page`, `page_size` | `港股定期公告列表.md` |
 
 ### 美股数据
 
@@ -329,6 +334,12 @@
 | SDK 方法 | 接口名称 | HTTP | Path | 参数 | 来源文档 |
 |---|---|---|---|---|---|
 | [`market_announcements`](#api-market-announcements) | 全市场公告列表 | `GET` | `api/v2/market/data/announcements/market-announcements` | `keyword`, `category`, `stock_code`, `start_date`, `end_date`, `plate`, `column_type`, `page`, `page_size` | `全市场公告列表.md` |
+| [`parsed_industry_reports`](#api-parsed-industry-reports) | 解析后行业研报 | `GET` | `api/v3/market/data/industry-reports` | `start_date`, `end_date`, `sw_l1_code`, `sw_l2_code`, `page`, `page_size` | `解析后行业研报.md` |
+| [`parsed_industry_reports_download`](#api-parsed-industry-reports-download) | 解析后行业研报下载 | `GET` | `api/v3/market/data/industry-reports/download` | `download_url`, `save_dir` | `解析后行业研报.md` |
+| [`parsed_industry_reports_preview`](#api-parsed-industry-reports-preview) | 解析后行业研报预览 | `GET` | `api/v3/market/data/industry-reports/preview` | `download_url` | `解析后行业研报.md` |
+| [`parsed_stock_reports`](#api-parsed-stock-reports) | 解析后个股研报 | `GET` | `api/v3/market/data/stock-reports` | `stock_code`, `start_date`, `end_date`, `report_type`, `download_url`, `page`, `page_size` | `解析后个股研报.md` |
+| [`parsed_stock_reports_download`](#api-parsed-stock-reports-download) | 解析后个股研报下载 | `GET` | `api/v3/market/data/stock-reports/download` | `download_url`, `save_dir` | `解析后个股研报.md` |
+| [`parsed_stock_reports_preview`](#api-parsed-stock-reports-preview) | 解析后个股研报预览 | `GET` | `api/v3/market/data/stock-reports/preview` | `download_url` | `解析后个股研报.md` |
 | [`periodic_reports`](#api-periodic-reports) | 定期报告列表 | `GET` | `api/v2/market/data/announcements/periodic-reports` | `stock_code`, `report_type`, `report_year`, `document_variant`, `page`, `page_size` | `定期报告列表.md` |
 | [`semantic_search_news`](#api-semantic-search-news) | 新闻语义搜索 | `GET` | `api/v3/market/data/semantic-search-news` | `query`, `limit`, `year`, `start_time`, `end_time` | `新闻语义搜索.md` |
 | [`shareholders_meeting`](#api-shareholders-meeting) | 股东大会 | `GET` | `api/v1/market/data/corporate/meeting` | `page`, `page_size` | `股东大会.md` |
@@ -1312,6 +1323,76 @@ Returns:
     payloads when multi-page fetching is used with ``raw=True``.
 ```
 
+<h4 id="api-limit-ladder-daily"><code>limit_ladder_daily</code></h4>
+
+- 接口名称：连板天梯明细
+- HTTP：`GET`
+- Path：`api/v2/market/data/limit-ladder/daily`
+- 参数：`trade_date`, `stock_code`, `status`, `include_st`, `include_new`, `sort`, `page`, `page_size`
+- 来源文档：`连板天梯明细.md`
+- 原始接口：`limit_ladder_daily`
+
+```text
+连板天梯明细.
+
+Endpoint: ``api/v2/market/data/limit-ladder/daily``.
+Method: ``GET``.
+Documented endpoint: ``limit_ladder_daily``.
+
+Args:
+    trade_date: 交易日期 YYYYMMDD，兼容 ``YYYY-MM-DD``；不得早于 20240102、不得晚于当前日期 (type: string; required: Y).
+    stock_code: 股票代码，六位代码加 ``.SH`` / ``.SZ`` 后缀；可省略后缀 (type: string; required: N).
+    status: 状态筛选：``limit_up``（收盘封板）、``broken``（盘中触板但收盘炸板）、``normal``（未触板）；不传返回三态全量 (type: string; required: N).
+    include_st: 是否包含 ST 股票，默认 ``true``；传 ``false`` 剔除 ``st=true`` 的记录 (type: boolean; required: N).
+    include_new: 是否包含新股，默认 ``true``；传 ``false`` 剔除 ``is_new=true`` 的记录 (type: boolean; required: N).
+    sort: 排序：``boards_desc``（默认，连板数降序）、``seal_amount_desc``（封板金额降序）、``stock_code_asc``（代码升序） (type: string; required: N).
+    page: Page number, starting from 1. If omitted, the server default is used unless ``limit`` or ``all_pages`` is set.
+    page_size: Rows per page. The SDK validates this against the endpoint-specific maximum.
+    limit: Maximum number of rows to return. The SDK may fetch multiple pages to satisfy this limit.
+    all_pages: Fetch and combine pages until the server reports the last page.
+    max_pages: Optional safety cap for ``all_pages``.
+    raw: Return the decoded JSON payload without tabular extraction.
+    fields: Optional field list or comma-separated field string applied after extraction.
+    as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+    **kwargs: Extra request parameters forwarded unchanged. Useful when the service adds parameters before the SDK is regenerated.
+
+Returns:
+    A pandas ``DataFrame`` by default, Python rows when
+    ``as_dataframe=False``, raw JSON when ``raw=True``, or raw page
+    payloads when multi-page fetching is used with ``raw=True``。仅已
+    发布汇总的交易日可查询；无已发布结果或非交易日返回 404。
+```
+
+<h4 id="api-limit-ladder-summary"><code>limit_ladder_summary</code></h4>
+
+- 接口名称：连板天梯汇总
+- HTTP：`GET`
+- Path：`api/v2/market/data/limit-ladder/summary`
+- 参数：`start_date`, `end_date`
+- 来源文档：`连板天梯汇总.md`
+- 原始接口：`limit_ladder_summary`
+
+```text
+连板天梯汇总.
+
+Endpoint: ``api/v2/market/data/limit-ladder/summary``.
+Method: ``GET``.
+Documented endpoint: ``limit_ladder_summary``.
+
+Args:
+    start_date: 起始交易日期 YYYYMMDD，兼容 ``YYYY-MM-DD``；不得早于 20240102 (type: string; required: Y).
+    end_date: 结束交易日期 YYYYMMDD，兼容 ``YYYY-MM-DD``；不得早于 ``start_date``、不得晚于当前日期 (type: string; required: Y).
+    raw: Return the decoded JSON payload without tabular extraction.
+    fields: Optional field list or comma-separated field string applied after extraction.
+    as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+    **kwargs: Extra request parameters forwarded unchanged. Useful when the service adds parameters before the SDK is regenerated.
+
+Returns:
+    A pandas ``DataFrame`` by default, Python rows when
+    ``as_dataframe=False``, raw JSON when ``raw=True``。不分页，按
+    交易日升序返回区间内全部已发布汇总；未发布的日期不返回记录。
+```
+
 <h4 id="api-limit-list"><code>limit_list</code></h4>
 
 - 接口名称：涨跌停池
@@ -1386,6 +1467,38 @@ Returns:
     A pandas ``DataFrame`` by default, Python rows when
     ``as_dataframe=False``, raw JSON when ``raw=True``, or raw page
     payloads when multi-page fetching is used with ``raw=True``.
+```
+
+<h4 id="api-market-sentiment"><code>market_sentiment</code></h4>
+
+- 接口名称：市场情绪
+- HTTP：`GET`
+- Path：`api/v2/market/data/market-sentiment`
+- 参数：`trade_date`
+- 来源文档：`市场情绪.md`
+- 原始接口：`market_sentiment`
+
+```text
+市场情绪.
+
+Endpoint: ``api/v2/market/data/market-sentiment``.
+Method: ``GET``.
+Documented endpoint: ``market_sentiment``.
+
+Args:
+    trade_date: 交易日期 YYYYMMDD，最早 20240102 (type: string; required: Y).
+    raw: Return the decoded JSON payload without tabular extraction.
+    fields: Optional field list or comma-separated field string applied after extraction.
+    as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+    **kwargs: Extra request parameters forwarded unchanged. Useful when the service adds parameters before the SDK is regenerated.
+
+Returns:
+    默认返回单行 pandas ``DataFrame``；``as_dataframe=False`` 时返回 ``data``
+    对象，``raw=True`` 时返回完整 JSON 信封。非交易日、未来日期、早于
+    20240102 或当日数据尚未生成时，服务端返回 ``200`` 且 ``data`` 为
+    ``None``；此时 SDK 不做解包，``as_dataframe=False`` 返回完整信封
+    （``code`` / ``message`` / ``data``），默认 ``DataFrame`` 含
+    ``code`` / ``message`` / ``data`` 三列。
 ```
 
 <h4 id="api-namechange"><code>namechange</code></h4>
@@ -3770,6 +3883,86 @@ Returns:
     A pandas ``DataFrame`` by default, Python rows when
     ``as_dataframe=False``, raw JSON when ``raw=True``, or raw page
     payloads when multi-page fetching is used with ``raw=True``.
+```
+
+<h4 id="api-hk-market-announcements"><code>hk_market_announcements</code></h4>
+
+- 接口名称：港股公告列表
+- HTTP：`GET`
+- Path：`api/v2/market/data/announcements/hk-market-announcements`
+- 参数：`keyword`, `category`, `stock_code`, `start_date`, `end_date`, `page`, `page_size`
+- 来源文档：`港股公告列表.md`
+- 原始接口：`hk_market_announcements`
+
+```text
+港股公告列表.
+
+Endpoint: ``api/v2/market/data/announcements/hk-market-announcements``.
+Method: ``GET``.
+Documented endpoint: ``hk_market_announcements``.
+
+Args:
+    keyword: 标题关键词，只匹配简体标题，最多 60 字符 (type: string; required: N).
+    category: 港交所分类：5 位码、完整简体名或短别名，逗号多选，最多 20 个 (type: string; required: N).
+    stock_code: 港股主代码，支持裸码、``.HK``、``.XHKG``、``HK:`` 前缀 (type: string; required: N).
+    start_date: 公告日期起点 YYYYMMDD；只传 start_date 时为单日查询 (type: string; required: N).
+    end_date: 公告日期终点 YYYYMMDD；只给 end_date 返回 400 (type: string; required: N).
+    page: Page number, starting from 1. If omitted, the server default is used unless ``limit`` or ``all_pages`` is set.
+    page_size: Rows per page. The SDK validates this against the endpoint-specific maximum.
+    limit: Maximum number of rows to return. The SDK may fetch multiple pages to satisfy this limit.
+    all_pages: Fetch and combine pages until the server reports the last page.
+    max_pages: Optional safety cap for ``all_pages``.
+    raw: Return the decoded JSON payload without tabular extraction.
+    fields: Optional field list or comma-separated field string applied after extraction.
+    as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+    **kwargs: Extra request parameters forwarded unchanged. Useful when the service adds parameters before the SDK is regenerated.
+
+Returns:
+    A pandas ``DataFrame`` by default, Python rows when
+    ``as_dataframe=False``, raw JSON when ``raw=True``, or raw page
+    payloads when multi-page fetching is used with ``raw=True``。不带
+    ``stock_code`` 时未传日期默认近 1 年、显式日期跨度最长 1 年；带
+    ``stock_code`` 时不限跨度。
+```
+
+<h4 id="api-hk-periodic-announcements"><code>hk_periodic_announcements</code></h4>
+
+- 接口名称：港股定期公告列表
+- HTTP：`GET`
+- Path：`api/v2/market/data/announcements/hk-periodic-announcements`
+- 参数：`keyword`, `report_type`, `stock_code`, `start_date`, `end_date`, `page`, `page_size`
+- 来源文档：`港股定期公告列表.md`
+- 原始接口：`hk_periodic_announcements`
+
+```text
+港股定期公告列表.
+
+Endpoint: ``api/v2/market/data/announcements/hk-periodic-announcements``.
+Method: ``GET``.
+Documented endpoint: ``hk_periodic_announcements``.
+
+Args:
+    keyword: 标题关键词，只匹配简体标题，最多 60 字符 (type: string; required: N).
+    report_type: ``annual`` / ``semi_annual`` / ``quarterly``；不传为三类全部 (type: string; required: N).
+    stock_code: 港股主代码，支持裸码、``.HK``、``.XHKG``、``HK:`` 前缀 (type: string; required: N).
+    start_date: 公告日期起点 YYYYMMDD；只传 start_date 时为单日查询 (type: string; required: N).
+    end_date: 公告日期终点 YYYYMMDD；只给 end_date 返回 400 (type: string; required: N).
+    page: Page number, starting from 1. If omitted, the server default is used unless ``limit`` or ``all_pages`` is set.
+    page_size: Rows per page. The SDK validates this against the endpoint-specific maximum.
+    limit: Maximum number of rows to return. The SDK may fetch multiple pages to satisfy this limit.
+    all_pages: Fetch and combine pages until the server reports the last page.
+    max_pages: Optional safety cap for ``all_pages``.
+    raw: Return the decoded JSON payload without tabular extraction.
+    fields: Optional field list or comma-separated field string applied after extraction.
+    as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+    **kwargs: Extra request parameters forwarded unchanged. Useful when the service adds parameters before the SDK is regenerated.
+
+Returns:
+    A pandas ``DataFrame`` by default, Python rows when
+    ``as_dataframe=False``, raw JSON when ``raw=True``, or raw page
+    payloads when multi-page fetching is used with ``raw=True``。同一
+    公告涉及多个报告类型且未指定 ``report_type`` 时，按
+    ``annual > semi_annual > quarterly`` 取第一个。
 ```
 
 <h4 id="api-eastmoney-us-stock-daily-ohlc"><code>eastmoney_us_stock_daily_ohlc</code></h4>
@@ -6761,6 +6954,196 @@ Returns:
     A pandas ``DataFrame`` by default, Python rows when
     ``as_dataframe=False``, raw JSON when ``raw=True``, or raw page
     payloads when multi-page fetching is used with ``raw=True``.
+```
+
+<h4 id="api-parsed-stock-reports"><code>parsed_stock_reports</code></h4>
+
+- 接口名称：解析后个股研报
+- HTTP：`GET`
+- Path：`api/v3/market/data/stock-reports`
+- 参数：`stock_code`, `start_date`, `end_date`, `report_type`, `download_url`, `page`, `page_size`
+- 来源文档：`解析后个股研报.md`
+- 原始接口：`stock_reports_v3`
+
+```text
+解析后个股研报.
+
+Endpoint: ``api/v3/market/data/stock-reports``.
+Method: ``GET``.
+Documented endpoint: ``stock_reports_v3``.
+
+Args:
+    stock_code: 股票代码，支持裸六码、``.SH`` / ``.SZ`` / ``.BJ`` 或 ``.XSHG`` / ``.XSHE`` / ``.BJSE`` 后缀 (type: string; required: N).
+    start_date: 披露日期闭区间起点 YYYYMMDD (type: string; required: Y).
+    end_date: 披露日期闭区间终点 YYYYMMDD，与 ``start_date`` 跨度不超过一年 (type: string; required: Y).
+    report_type: 研报类型，当前只支持 ``stock`` (type: string; required: N).
+    download_url: 解析包地址，精确匹配 (type: string; required: N).
+    page: Page number, starting from 1. If omitted, the server default is used unless ``limit`` or ``all_pages`` is set.
+    page_size: Rows per page. The SDK validates this against the endpoint-specific maximum.
+    limit: Maximum number of rows to return. The SDK may fetch multiple pages to satisfy this limit.
+    all_pages: Fetch and combine pages until the server reports the last page.
+    max_pages: Optional safety cap for ``all_pages``.
+    raw: Return the decoded JSON payload without tabular extraction.
+    fields: Optional field list or comma-separated field string applied after extraction.
+    as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+    **kwargs: Extra request parameters forwarded unchanged. Useful when the service adds parameters before the SDK is regenerated.
+
+Returns:
+    A pandas ``DataFrame`` by default, Python rows when
+    ``as_dataframe=False``, raw JSON when ``raw=True``, or raw page
+    payloads when multi-page fetching is used with ``raw=True``。日期
+    严格使用 ``YYYYMMDD``；``rating_raw``、``rating_action`` 保留上游
+    原文，缺失时为 ``null``。
+```
+
+<h4 id="api-parsed-stock-reports-preview"><code>parsed_stock_reports_preview</code></h4>
+
+- 接口名称：解析后个股研报预览
+- HTTP：`GET`
+- Path：`api/v3/market/data/stock-reports/preview`
+- 参数：`download_url`
+- 来源文档：`解析后个股研报.md`
+- 原始接口：`stock_reports_preview`
+
+```text
+解析后个股研报预览.
+
+Endpoint: ``api/v3/market/data/stock-reports/preview``.
+Method: ``GET``.
+Documented endpoint: ``stock_reports_preview``.
+
+Args:
+    download_url: 列表返回的解析包地址，原样传回即可；服务端接受 ``http`` / ``https`` URL 或列表返回的相对路径 (type: string; required: Y).
+    raw: Return the decoded JSON payload without tabular extraction.
+    fields: Optional field list or comma-separated field string applied after extraction.
+    as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+    **kwargs: Extra request parameters forwarded unchanged. Useful when the service adds parameters before the SDK is regenerated.
+
+Returns:
+    默认返回单行 pandas ``DataFrame``；``as_dataframe=False`` 时返回 ``data``
+    对象（含摘要原文 ``snippet``、正文预览 ``content_preview``、解析包
+    大小 ``package_size_bytes`` 与素材数 ``asset_count``），``raw=True``
+    时返回完整 JSON 信封。
+```
+
+<h4 id="api-parsed-stock-reports-download"><code>parsed_stock_reports_download</code></h4>
+
+- 接口名称：解析后个股研报下载
+- HTTP：`GET`
+- Path：`api/v3/market/data/stock-reports/download`
+- 参数：`download_url`
+- 来源文档：`解析后个股研报.md`
+- 说明：返回 ``application/zip`` 二进制流，非 JSON 信封；文件名取自解析包地址中的研报标识，形如 ``{report_id}.zip``；支持 ``ETag`` / ``304`` 条件下载。
+
+```text
+下载解析后个股研报 ZIP 解析包.
+
+Endpoint: ``api/v3/market/data/stock-reports/download``.
+Method: ``GET``.
+
+Args:
+    download_url: 列表返回的解析包地址 (type: string; required: Y).
+    save_dir: 保存目录（默认为当前目录），目录不存在时自动创建；文件名取自解析包地址中的研报标识，形如 ``{report_id}.zip``。
+
+Returns:
+    落盘后的文件路径；服务端返回 2xx 但正文为空时返回空字符串。
+
+Raises:
+    FtshareHTTPError: If the server returns a non-2xx HTTP status.
+```
+
+<h4 id="api-parsed-industry-reports"><code>parsed_industry_reports</code></h4>
+
+- 接口名称：解析后行业研报
+- HTTP：`GET`
+- Path：`api/v3/market/data/industry-reports`
+- 参数：`start_date`, `end_date`, `sw_l1_code`, `sw_l2_code`, `page`, `page_size`
+- 来源文档：`解析后行业研报.md`
+- 原始接口：`industry_reports`
+
+```text
+解析后行业研报.
+
+Endpoint: ``api/v3/market/data/industry-reports``.
+Method: ``GET``.
+Documented endpoint: ``industry_reports``.
+
+Args:
+    start_date: 披露日期闭区间起点 YYYYMMDD (type: string; required: Y).
+    end_date: 披露日期闭区间终点 YYYYMMDD，与 ``start_date`` 跨度不超过一年 (type: string; required: Y).
+    sw_l1_code: 申万一级行业代码，六位数字；与 ``sw_l2_code`` 同时传入时按 AND 语义精确匹配 (type: string; required: N).
+    sw_l2_code: 申万二级行业代码，六位数字 (type: string; required: N).
+    page: Page number, starting from 1. If omitted, the server default is used unless ``limit`` or ``all_pages`` is set.
+    page_size: Rows per page. The SDK validates this against the endpoint-specific maximum.
+    limit: Maximum number of rows to return. The SDK may fetch multiple pages to satisfy this limit.
+    all_pages: Fetch and combine pages until the server reports the last page.
+    max_pages: Optional safety cap for ``all_pages``.
+    raw: Return the decoded JSON payload without tabular extraction.
+    fields: Optional field list or comma-separated field string applied after extraction.
+    as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+    **kwargs: Extra request parameters forwarded unchanged. Useful when the service adds parameters before the SDK is regenerated.
+
+Returns:
+    A pandas ``DataFrame`` by default, Python rows when
+    ``as_dataframe=False``, raw JSON when ``raw=True``, or raw page
+    payloads when multi-page fetching is used with ``raw=True``。行业
+    筛选只支持代码；``sw_l1_name``、``sw_l2_name`` 只出现在响应中。
+```
+
+<h4 id="api-parsed-industry-reports-preview"><code>parsed_industry_reports_preview</code></h4>
+
+- 接口名称：解析后行业研报预览
+- HTTP：`GET`
+- Path：`api/v3/market/data/industry-reports/preview`
+- 参数：`download_url`
+- 来源文档：`解析后行业研报.md`
+- 原始接口：`industry_reports_preview`
+
+```text
+解析后行业研报预览.
+
+Endpoint: ``api/v3/market/data/industry-reports/preview``.
+Method: ``GET``.
+Documented endpoint: ``industry_reports_preview``.
+
+Args:
+    download_url: 列表返回的解析包地址，原样传回即可；服务端接受 ``http`` / ``https`` URL 或列表返回的相对路径 (type: string; required: Y).
+    raw: Return the decoded JSON payload without tabular extraction.
+    fields: Optional field list or comma-separated field string applied after extraction.
+    as_dataframe: Return a pandas ``DataFrame`` by default; set to ``False`` for Python rows.
+    **kwargs: Extra request parameters forwarded unchanged. Useful when the service adds parameters before the SDK is regenerated.
+
+Returns:
+    默认返回单行 pandas ``DataFrame``；``as_dataframe=False`` 时返回 ``data``
+    对象（含摘要原文 ``snippet``、正文预览 ``content_preview``、相关股票
+    ``relevant_stocks`` 与解析包规模信息），``raw=True`` 时返回完整 JSON
+    信封。
+```
+
+<h4 id="api-parsed-industry-reports-download"><code>parsed_industry_reports_download</code></h4>
+
+- 接口名称：解析后行业研报下载
+- HTTP：`GET`
+- Path：`api/v3/market/data/industry-reports/download`
+- 参数：`download_url`
+- 来源文档：`解析后行业研报.md`
+- 说明：返回 ``application/zip`` 二进制流，非 JSON 信封；文件名取自解析包地址中的研报标识，形如 ``{report_id}.zip``；支持 ``ETag`` / ``304`` 条件下载。
+
+```text
+下载解析后行业研报 ZIP 解析包.
+
+Endpoint: ``api/v3/market/data/industry-reports/download``.
+Method: ``GET``.
+
+Args:
+    download_url: 列表返回的解析包地址 (type: string; required: Y).
+    save_dir: 保存目录（默认为当前目录），目录不存在时自动创建；文件名取自解析包地址中的研报标识，形如 ``{report_id}.zip``。
+
+Returns:
+    落盘后的文件路径；服务端返回 2xx 但正文为空时返回空字符串。
+
+Raises:
+    FtshareHTTPError: If the server returns a non-2xx HTTP status.
 ```
 
 <h4 id="api-periodic-reports"><code>periodic_reports</code></h4>
