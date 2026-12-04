@@ -13,6 +13,22 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'original_api': 'get_hk_candlesticks',
         'params': ('trade_code', 'interval_unit', 'until_date', 'since_date', 'interval_value', 'limit', 'adjust_kind'),
     },
+    'hk_market_announcements': {
+        'path': 'api/v2/market/data/announcements/hk-market-announcements',
+        'title': '港股公告列表',
+        'doc_file': '港股公告列表.md',
+        'original_api': 'hk_market_announcements',
+        'params': ('keyword', 'category', 'stock_code', 'start_date', 'end_date', 'page', 'page_size'),
+        'max_page_size': 500,
+    },
+    'hk_periodic_announcements': {
+        'path': 'api/v2/market/data/announcements/hk-periodic-announcements',
+        'title': '港股定期公告列表',
+        'doc_file': '港股定期公告列表.md',
+        'original_api': 'hk_periodic_announcements',
+        'params': ('keyword', 'report_type', 'stock_code', 'start_date', 'end_date', 'page', 'page_size'),
+        'max_page_size': 500,
+    },
     'hsi_daily_weight': {
         'path': 'api/v1/market/data/hk/hsi-daily-weight',
         'title': '恒生指数每日权重',

@@ -1030,4 +1030,28 @@ ENDPOINTS: dict[str, Endpoint] = build_endpoints({
         'original_api': 'sector_knowledge_search_options',
     },
 
+    'limit_ladder_daily': {
+        'path': 'api/v2/market/data/limit-ladder/daily',
+        'title': '连板天梯明细',
+        'doc_file': '连板天梯明细.md',
+        'original_api': 'limit_ladder_daily',
+        'params': ('trade_date', 'stock_code', 'status', 'include_st', 'include_new', 'sort', 'page', 'page_size'),
+    },
+
+    'limit_ladder_summary': {
+        'path': 'api/v2/market/data/limit-ladder/summary',
+        'title': '连板天梯汇总',
+        'doc_file': '连板天梯汇总.md',
+        'original_api': 'limit_ladder_summary',
+        'params': ('start_date', 'end_date'),
+    },
+
+    'market_sentiment': {
+        'path': 'api/v2/market/data/market-sentiment',
+        'title': '市场情绪',
+        'doc_file': '市场情绪.md',
+        'original_api': 'market_sentiment',
+        'params': ('trade_date',),
+    },
+
 })

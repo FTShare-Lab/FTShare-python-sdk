@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from urllib.parse import urlencode
+
 import pytest
 import pandas as pd
 
@@ -2249,3 +2251,219 @@ def test_futures_dominant_mapping_forwards_rule_version():
 
     assert session.calls[0]["params"] == {"trade_date": "20261123", "rule_version": "v4"}
     assert rows == data
+
+
+def test_limit_ladder_daily_forwards_filters_and_paginates():
+    session = FakeSession([FakeResponse(payload=paginated_records([]))])
+    client = FtshareClient(session=session)
+
+    client.limit_ladder_daily(
+        trade_date="20261125",
+        stock_code="002579.SZ",
+        status="limit_up",
+        include_st=False,
+        include_new=False,
+        sort="seal_amount_desc",
+        page=1,
+        page_size=200,
+        as_dataframe=False,
+    )
+
+    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/limit-ladder/daily"
+    assert session.calls[0]["params"] == {
+        "trade_date": "20261125",
+        "stock_code": "002579.SZ",
+        "status": "limit_up",
+        "include_st": "false",
+        "include_new": "false",
+        "sort": "seal_amount_desc",
+        "page": 1,
+        "page_size": 200,
+    }
+
+    with pytest.raises(ValueError, match="page_size must be between 1 and 200"):
+        client.limit_ladder_daily(trade_date="20261125", page_size=201)
+
+
+def test_limit_ladder_summary_returns_trade_date_rows_without_pagination():
+    rows = [{"trade_date": 20261125, "limit_up_count": 58, "max_board": 5}]
+    session = FakeSession([FakeResponse(payload={"code": 200, "message": "success", "data": rows})])
+    client = FtshareClient(session=session)
+
+    result = client.limit_ladder_summary(start_date="20261119", end_date="20261125", as_dataframe=False)
+
+    assert result == rows
+    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/limit-ladder/summary"
+    assert session.calls[0]["params"] == {"start_date": "20261119", "end_date": "20261125"}
+
+
+def test_market_sentiment_unwraps_data_object():
+    sentiment = {"trade_date": "2026-12-03", "limit_up_count": 88, "max_boards": 6}
+    session = FakeSession([FakeResponse(payload={"code": 200, "message": "success", "data": sentiment})])
+    client = FtshareClient(session=session)
+
+    result = client.market_sentiment(trade_date="20261203", as_dataframe=False)
+
+    assert result == sentiment
+    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/market-sentiment"
+    assert session.calls[0]["params"] == {"trade_date": "20261203"}
+
+
+def test_hk_market_announcements_forwards_filters_and_allows_page_size_500():
+    session = FakeSession([FakeResponse(payload=paginated_records([]))])
+    client = FtshareClient(session=session)
+
+    client.hk_market_announcements(
+        keyword="报告",
+        category="年报",
+        stock_code="00700.HK",
+        start_date="20260101",
+        end_date="20261231",
+        page=1,
+        page_size=500,
+        as_dataframe=False,
+    )
+
+    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/announcements/hk-market-announcements"
+    assert session.calls[0]["params"] == {
+        "keyword": "报告",
+        "category": "年报",
+        "stock_code": "00700.HK",
+        "start_date": "20260101",
+        "end_date": "20261231",
+        "page": 1,
+        "page_size": 500,
+    }
+
+    with pytest.raises(ValueError, match="page_size must be between 1 and 500"):
+        client.hk_market_announcements(page_size=501)
+
+
+def test_hk_periodic_announcements_forwards_report_type():
+    session = FakeSession([FakeResponse(payload=paginated_records([]))])
+    client = FtshareClient(session=session)
+
+    client.hk_periodic_announcements(
+        stock_code="00700.HK",
+        report_type="semi_annual",
+        page=1,
+        page_size=5,
+        as_dataframe=False,
+    )
+
+    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v2/market/data/announcements/hk-periodic-announcements"
+    assert session.calls[0]["params"] == {
+        "stock_code": "00700.HK",
+        "report_type": "semi_annual",
+        "page": 1,
+        "page_size": 5,
+    }
+
+
+def test_parsed_stock_reports_forwards_filters_and_paginates():
+    session = FakeSession([FakeResponse(payload=paginated_records([]))])
+    client = FtshareClient(session=session)
+
+    client.parsed_stock_reports(
+        stock_code="000661.SZ",
+        start_date="20261101",
+        end_date="20261203",
+        report_type="stock",
+        page=1,
+        page_size=200,
+        as_dataframe=False,
+    )
+
+    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v3/market/data/stock-reports"
+    assert session.calls[0]["params"] == {
+        "stock_code": "000661.SZ",
+        "start_date": "20261101",
+        "end_date": "20261203",
+        "report_type": "stock",
+        "page": 1,
+        "page_size": 200,
+    }
+
+    with pytest.raises(ValueError, match="page_size must be between 1 and 200"):
+        client.parsed_stock_reports(start_date="20261101", end_date="20261203", page_size=201)
+
+
+def test_parsed_stock_reports_preview_unwraps_data_object():
+    preview = {"report_id": "report-1", "content_preview": "# 标题", "asset_count": 46}
+    session = FakeSession([FakeResponse(payload={"code": 200, "message": "success", "data": preview})])
+    client = FtshareClient(session=session)
+
+    result = client.parsed_stock_reports_preview("https://example.invalid/stock-reports/report-1/r1/package.zip", as_dataframe=False)
+
+    assert result == preview
+    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v3/market/data/stock-reports/preview"
+    assert session.calls[0]["params"] == {"download_url": "https://example.invalid/stock-reports/report-1/r1/package.zip"}
+
+
+def test_parsed_stock_reports_download_requests_zip_and_derives_report_id(tmp_path):
+    archive = b"PK\x03\x04fake report package"
+    session = FakeSession([FakeResponse(payload={}, content=archive)])
+    client = FtshareClient(session=session)
+    download_url = "http://files.invalid/ftshare-stock-reports/stock-reports/0c0e4fcd-7a1f/r2/abc.zip"
+
+    saved = client.parsed_stock_reports_download(download_url, save_dir=tmp_path)
+
+    expected = tmp_path / "0c0e4fcd-7a1f.zip"
+    assert saved == str(expected)
+    assert expected.read_bytes() == archive
+    assert session.calls[0]["url"] == (
+        "https://market.ft.tech/gateway/api/v3/market/data/stock-reports/download?"
+        + urlencode({"download_url": download_url})
+    )
+    assert session.calls[0]["params"] is None
+
+
+def test_parsed_industry_reports_forwards_sw_codes():
+    session = FakeSession([FakeResponse(payload=paginated_records([]))])
+    client = FtshareClient(session=session)
+
+    client.parsed_industry_reports(
+        start_date="20261101",
+        end_date="20261203",
+        sw_l1_code="110000",
+        sw_l2_code="110700",
+        page=1,
+        page_size=5,
+        as_dataframe=False,
+    )
+
+    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v3/market/data/industry-reports"
+    assert session.calls[0]["params"] == {
+        "start_date": "20261101",
+        "end_date": "20261203",
+        "sw_l1_code": "110000",
+        "sw_l2_code": "110700",
+        "page": 1,
+        "page_size": 5,
+    }
+
+
+def test_parsed_industry_reports_preview_unwraps_relevant_stocks():
+    preview = {"report_id": "report-2", "relevant_stocks": {"000876": {"stock_name": "新希望"}}}
+    session = FakeSession([FakeResponse(payload={"code": 200, "message": "success", "data": preview})])
+    client = FtshareClient(session=session)
+
+    result = client.parsed_industry_reports_preview("http://files.invalid/industry-reports/report-2/r1/pkg.zip", as_dataframe=False)
+
+    assert result == preview
+    assert session.calls[0]["url"] == "https://market.ft.tech/gateway/api/v3/market/data/industry-reports/preview"
+    assert session.calls[0]["params"] == {"download_url": "http://files.invalid/industry-reports/report-2/r1/pkg.zip"}
+
+
+def test_parsed_industry_reports_download_falls_back_to_url_filename(tmp_path):
+    archive = b"PK\x03\x04industry report"
+    session = FakeSession([FakeResponse(payload={}, content=archive)])
+    client = FtshareClient(session=session)
+
+    saved = client.parsed_industry_reports_download("http://files.invalid/packages/report.zip", save_dir=tmp_path)
+
+    assert saved == str(tmp_path / "report.zip")
+    assert (tmp_path / "report.zip").read_bytes() == archive
+    assert session.calls[0]["url"].startswith(
+        "https://market.ft.tech/gateway/api/v3/market/data/industry-reports/download?"
+    )
